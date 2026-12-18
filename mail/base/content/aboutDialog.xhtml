@@ -43,9 +43,7 @@
              data-l10n-id="release-notes-link"></a>
         </xul:hbox>
 
-        <img id="codenameLogo"
-             src="chrome://messenger/skin/icons/brand/meadow-logo.webp"
-             data-l10n-id="about-dialog-meadow-logo" />
+        <h1 id="brandName">Stratalook</h1>
 
         <span id="distribution" class="text-blurb"></span>
         <span id="distributionId" class="text-blurb"></span>
@@ -159,15 +157,14 @@
                  data-l10n-name="community-exp-credits-link"></a>
             </div>
           </xul:vbox>
-          <div class="text-blurb" id="communityDesc" data-l10n-id="community-desc">
-            <a class="text-link browser-link" href="https://www.mozilla.org/" data-l10n-name="community-mozilla-link"></a>
-            <a class="text-link tab-link" href="about:credits" data-l10n-name="community-credits-link"></a>
-          </div>
-          <div class="text-blurb" id="contributeDesc" data-l10n-id="about-donation">
-            <a class="text-link browser-link" href="https://www.thunderbird.net/donate/?utm_source=thunderbird-client&amp;utm_medium=referral&amp;utm_content=about-dialog"
-               data-l10n-name="helpus-donate-link"></a>
-            <a class="text-link browser-link" href="https://www.thunderbird.net/participate/"
-               data-l10n-name="helpus-get-involved-link"></a>
+          <div class="text-blurb" id="stratalookInfo">
+            <span>Stratalook is an independent fork of Mozilla Thunderbird. Not affiliated with Microsoft or Mozilla.</span><br/>
+            <span>Licensed under MPL 2.0. Source code is available from the links below.</span><br/>
+            <a class="text-link browser-link" href="https://github.com/shiraz2k25/thunderbird-desktop/tree/outlook-shell">Source code</a>
+            ·
+            <a class="text-link browser-link" href="https://github.com/shiraz2k25/outlook-firefox">Project notes</a>
+            ·
+            <a class="text-link tab-link" href="about:credits">Credits</a>
           </div>
         </xul:vbox>
       </xul:vbox>
@@ -176,8 +173,6 @@
       <xul:hbox pack="center">
         <a class="text-link bottom-link tab-link" href="about:license" data-l10n-id="bottom-links-license"></a>
         <a class="text-link bottom-link tab-link" href="about:rights" data-l10n-id="bottom-links-rights"></a>
-        <a class="text-link bottom-link browser-link" href="https://www.mozilla.org/privacy/thunderbird/"
-           data-l10n-id="bottom-links-privacy"></a>
       </xul:hbox>
       <span id="trademark" data-l10n-id="trademarkInfo"></span>
     </xul:vbox>
