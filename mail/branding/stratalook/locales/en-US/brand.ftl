@@ -11,4 +11,4 @@
 -brand-full-name = Stratalook
 -brand-product-name = Stratalook
 -vendor-short-name = Stratalook
-trademarkInfo = Stratalook is an independent fork of Mozilla Thunderbird, licensed under MPL 2.0. Not affiliated with Microsoft or Mozilla.
+trademarkInfo = Copyright Stratalook. Stratalook is an independent email client from Stratalook, licensed under MPL 2.0. Not affiliated with Microsoft or any other company.
