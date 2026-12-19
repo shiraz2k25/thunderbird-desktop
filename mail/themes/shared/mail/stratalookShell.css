@@ -28,6 +28,11 @@
   display: none;
 }
 
+/* Hide the Thunderbird-only rail collapse button (not part of the Outlook layout). */
+#collapseButton {
+  display: none;
+}
+
 /* Top bar: app title and current area name. */
 #stratalookTopBarTitle {
   -moz-window-dragging: drag;
