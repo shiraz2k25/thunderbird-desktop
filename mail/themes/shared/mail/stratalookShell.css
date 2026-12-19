@@ -58,6 +58,11 @@
   opacity: 0.75;
 }
 
+/* Hide the Thunderbird tab strip. */
+#tabs-toolbar {
+  display: none;
+}
+
 /* Top bar: account avatar button. */
 #stratalookAccountButton {
   -moz-window-dragging: no-drag;
