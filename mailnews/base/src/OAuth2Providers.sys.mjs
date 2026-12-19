@@ -9,6 +9,7 @@
 // Stratalook OAuth client IDs. Fill in your own values registered with
 // Google and Microsoft before building. See docs/OAUTH.md.
 const YOUR_GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID";
+const YOUR_GOOGLE_CLIENT_SECRET = "YOUR_GOOGLE_CLIENT_SECRET";
 const YOUR_MS_CLIENT_ID = "YOUR_MS_CLIENT_ID";
 
 // When we add a Google mail account, ask for address book and calendar scopes
@@ -250,7 +251,7 @@ var kIssuers = new Map([
       name: "accounts.google.com",
       builtIn: true,
       clientId: YOUR_GOOGLE_CLIENT_ID,
-      clientSecret: "kSmqreRr0qwBWJgbf5Y-PjSU",
+      clientSecret: YOUR_GOOGLE_CLIENT_SECRET,
       issuerIdentifier: "https://accounts.google.com",
       authorizationEndpoint: "https://accounts.google.com/o/oauth2/auth",
       tokenEndpoint: "https://www.googleapis.com/oauth2/v3/token",
