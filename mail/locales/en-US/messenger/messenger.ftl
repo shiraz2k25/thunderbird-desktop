@@ -583,12 +583,15 @@ spaces-toolbar-element =
 
 spaces-toolbar-button-mail2 =
     .title = Mail
+    .aria-label = Mail
 
 spaces-toolbar-button-address-book2 =
-    .title = Address Book
+    .title = Contacts
+    .aria-label = Contacts
 
 spaces-toolbar-button-calendar2 =
     .title = Calendar
+    .aria-label = Calendar
 
 spaces-toolbar-button-tasks2 =
     .title = Tasks
