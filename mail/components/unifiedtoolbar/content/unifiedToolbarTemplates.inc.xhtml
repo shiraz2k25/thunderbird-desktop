@@ -11,8 +11,19 @@
   <html:div id="unifiedToolbarContainer">
     <html:div id="unifiedToolbar" role="toolbar">
 #include ../../../base/content/spacesToolbarPin.inc.xhtml
+      <html:div id="stratalookTopBarTitle">
+        <html:span id="stratalookAppName">Stratalook</html:span>
+        <html:span id="stratalookAreaSeparator" aria-hidden="true"></html:span>
+        <html:span id="stratalookAreaName"></html:span>
+      </html:div>
       <html:ul id="unifiedToolbarContent" class="unified-toolbar">
       </html:ul>
+      <html:button id="stratalookAccountButton"
+                   type="button"
+                   title="Account"
+                   aria-label="Account">
+        <html:img src="chrome://messenger/skin/icons/contact.svg" alt="" />
+      </html:button>
       <html:div id="notification-popup-box" hidden="hidden">
         <html:img id="addons-notification-icon"
                   src="chrome://messenger/skin/icons/new/compact/extension.svg"

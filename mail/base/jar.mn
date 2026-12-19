@@ -80,6 +80,7 @@ messenger.jar:
     content/messenger/searchDialog.js               (content/searchDialog.js)
 *   content/messenger/searchDialog.xhtml            (content/searchDialog.xhtml)
     content/messenger/spacesToolbar.js              (content/spacesToolbar.js)
+    content/messenger/stratalookShell.js            (content/stratalookShell.js)
     content/messenger/specialTabs.js                (content/specialTabs.js)
 #ifdef MOZ_SERVICES_SYNC
     content/messenger/sync.js                       (content/sync.js)

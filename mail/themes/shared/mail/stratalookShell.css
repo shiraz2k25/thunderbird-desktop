@@ -1,0 +1,90 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Stratalook window shell: Outlook-style top bar and app rail. */
+
+/* App rail: show only Mail, Calendar and Contacts, in that order. */
+.spaces-toolbar-top-container #mailButton {
+  order: 1;
+}
+
+.spaces-toolbar-top-container #calendarButton {
+  order: 2;
+}
+
+.spaces-toolbar-top-container #addressBookButton {
+  order: 3;
+}
+
+.spaces-toolbar-top-container #tasksButton,
+.spaces-toolbar-top-container #chatButton {
+  display: none;
+}
+
+/* Hide the hidden spaces in the collapsed rail menu too. */
+#spacesPopupButtonTasks,
+#spacesPopupButtonChat {
+  display: none;
+}
+
+/* Top bar: app title and current area name. */
+#stratalookTopBarTitle {
+  -moz-window-dragging: drag;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 10px 6px;
+  white-space: nowrap;
+  color: inherit;
+  min-inline-size: 0;
+}
+
+#stratalookAppName {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+#stratalookAreaSeparator {
+  opacity: 0.5;
+}
+
+#stratalookAreaSeparator::before {
+  content: "/";
+}
+
+#stratalookAreaName {
+  font-size: 1.05rem;
+  opacity: 0.75;
+}
+
+/* Top bar: account avatar button. */
+#stratalookAccountButton {
+  -moz-window-dragging: no-drag;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 28px;
+  block-size: 28px;
+  min-inline-size: 28px;
+  margin-inline: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+#stratalookAccountButton:hover {
+  background-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+#stratalookAccountButton > img {
+  inline-size: 18px;
+  block-size: 18px;
+  -moz-context-properties: fill, stroke;
+  fill: currentColor;
+  stroke: currentColor;
+}
