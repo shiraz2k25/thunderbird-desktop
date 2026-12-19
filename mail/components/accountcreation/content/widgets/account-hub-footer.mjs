@@ -72,10 +72,8 @@ class AccountHubFooter extends HTMLElement {
     if (!supportLink) {
       return;
     }
-    const url = new URL(
-      Services.urlFormatter.formatURLPref("app.support.baseURL")
-    );
-    url.searchParams.set("utm_source", "thunderbird_account_hub");
+    const url = new URL(supportLink.href);
+    url.searchParams.set("utm_source", "stratalook_account_hub");
     url.searchParams.set("utm_medium", "referral");
     url.searchParams.set("utm_content", subview);
     supportLink.href = url.href;

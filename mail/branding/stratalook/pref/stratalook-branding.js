@@ -6,5 +6,5 @@
 pref("app.vendorURL", "https://github.com/shiraz2k25/outlook-firefox");
 pref("app.update.url.manual", "https://github.com/shiraz2k25/thunderbird-desktop/releases");
 pref("app.update.url.details", "https://github.com/shiraz2k25/thunderbird-desktop/releases");
-pref("app.releaseNotesURL", "");
+pref("app.releaseNotesURL", "https://github.com/shiraz2k25/thunderbird-desktop/releases");
 pref("mailnews.start_page.url", "https://github.com/shiraz2k25/outlook-firefox");
