@@ -301,7 +301,7 @@
 @RESPATH@/defaults/pref/mailnews.js
 @RESPATH@/defaults/pref/mdn.js
 @RESPATH@/defaults/pref/e2e-prefs.js
-@RESPATH@/defaults/pref/thunderbird-branding.js
+@RESPATH@/defaults/pref/00-stratalook-branding.js
 @RESPATH@/defaults/permissions
 @RESPATH@/greprefs.js
 

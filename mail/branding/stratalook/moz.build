@@ -9,7 +9,7 @@ with Files("**"):
 
 JAR_MANIFESTS += ["jar.mn"]
 
-JS_PREFERENCE_FILES += ["pref/stratalook-branding.js"]
+JS_PREFERENCE_FILES += ["pref/00-stratalook-branding.js"]
 
 if CONFIG["MOZ_WIDGET_TOOLKIT"] == "windows":
     FINAL_TARGET_FILES += [
