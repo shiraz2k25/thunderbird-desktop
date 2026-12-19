@@ -5,6 +5,12 @@
 /**
  * Details of supported OAuth2 Providers.
  */
+
+// Stratalook OAuth client IDs. Fill in your own values registered with
+// Google and Microsoft before building. See docs/OAUTH.md.
+const YOUR_GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID";
+const YOUR_MS_CLIENT_ID = "YOUR_MS_CLIENT_ID";
+
 // When we add a Google mail account, ask for address book and calendar scopes
 // as well. Then we can add an address book or calendar without asking again.
 //
@@ -243,8 +249,7 @@ var kIssuers = new Map([
     {
       name: "accounts.google.com",
       builtIn: true,
-      clientId:
-        "406964657835-aq8lmia8j95dhl1a2bvharmfk3t1hgqj.apps.googleusercontent.com",
+      clientId: YOUR_GOOGLE_CLIENT_ID,
       clientSecret: "kSmqreRr0qwBWJgbf5Y-PjSU",
       issuerIdentifier: "https://accounts.google.com",
       authorizationEndpoint: "https://accounts.google.com/o/oauth2/auth",
@@ -328,7 +333,7 @@ var kIssuers = new Map([
     {
       name: "login.microsoftonline.com",
       builtIn: true,
-      clientId: "9e5f94bc-e8a4-4e73-b8be-63364c29d753", // Application (client) ID
+      clientId: YOUR_MS_CLIENT_ID, // Application (client) ID
       // https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-protocols#endpoints
       authorizationEndpoint: `https://login.microsoftonline.com/common/oauth2/v2.0/authorize`,
       tokenEndpoint: `https://login.microsoftonline.com/common/oauth2/v2.0/token`,
