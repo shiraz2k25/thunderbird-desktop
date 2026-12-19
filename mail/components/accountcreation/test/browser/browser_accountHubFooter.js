@@ -62,12 +62,12 @@ add_task(function test_setCurrentSubview() {
   let url = new URL(supportLink.href);
 
   const supportBase = new URL(
-    Services.urlFormatter.formatURLPref("app.support.baseURL")
+    "https://github.com/shiraz2k25/thunderbird-desktop/issues"
   );
   Assert.equal(
     url.origin,
     supportBase.origin,
-    "Support link should be built from the app.support.baseURL pref"
+    "Support link should point to the Stratalook support page"
   );
   Assert.equal(
     url.pathname,
@@ -76,7 +76,7 @@ add_task(function test_setCurrentSubview() {
   );
   Assert.equal(
     url.searchParams.get("utm_source"),
-    "thunderbird_account_hub",
+    "stratalook_account_hub",
     "Support link should carry the account hub utm_source"
   );
   Assert.equal(
