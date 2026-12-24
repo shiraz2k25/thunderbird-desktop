@@ -9,5 +9,7 @@
 pref("app.vendorURL", "https://github.com/shiraz2k25/outlook-firefox");
 pref("app.update.url.manual", "https://github.com/shiraz2k25/thunderbird-desktop/releases");
 pref("app.update.url.details", "https://github.com/shiraz2k25/thunderbird-desktop/releases");
+// Number of days a build may be old before MailGlue checks for an update.
+pref("app.update.checkInstallTime.days", 63);
 pref("app.releaseNotesURL", "https://github.com/shiraz2k25/thunderbird-desktop/releases");
 pref("mailnews.start_page.url", "https://github.com/shiraz2k25/outlook-firefox");

@@ -4,6 +4,6 @@
 # to the specific list of apps that use it so it doesn't get loaded in xpcshell.
 # Thus we restrict it to these apps:
 #
-#   mail:        {3550f703-e582-4d05-9a08-453d09bdfdc6}
+#   Stratalook:  {85ea950b-2aa7-4d4c-9c44-cd89fe52c359}
 
-category app-startup MailGlue @mozilla.org/mail/mailglue;1 application={3550f703-e582-4d05-9a08-453d09bdfdc6}
+category app-startup MailGlue @mozilla.org/mail/mailglue;1 application={85ea950b-2aa7-4d4c-9c44-cd89fe52c359}
