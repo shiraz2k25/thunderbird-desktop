@@ -6,7 +6,7 @@
  * Stratalook Contacts Helper
  *
  * Observes address book directory events for the Contacts area.
- * This module does not modify calendar storage or any core C++ files.
+ * This module does not modify address book storage or any core C++ files.
  *
  * Supported directory types:
  *  - SQLiteDirectory (local, JS_DIRECTORY_TYPE) — contacts stored in
