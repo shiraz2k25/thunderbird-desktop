@@ -36,14 +36,6 @@ const StratalookCalendarObserver = {
     this._isObserving = true;
   },
 
-  shutdown() {
-    if (!this._isObserving) {
-      return;
-    }
-    cal.manager.removeObserver(this);
-    cal.manager.removeCalendarObserver(this);
-    this._isObserving = false;
-  },
 
   // calICalendarManagerObserver methods
 
@@ -160,10 +152,4 @@ export const StratalookCalendarHelper = {
     }));
   },
 
-  /**
-   * Shutdown the helper and clean up observers.
-   */
-  shutdown() {
-    StratalookCalendarObserver.shutdown();
-  },
 };
