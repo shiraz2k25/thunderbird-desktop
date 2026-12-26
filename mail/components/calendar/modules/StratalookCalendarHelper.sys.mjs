@@ -156,14 +156,31 @@ export const StratalookCalendarHelper = {
   },
 
   /**
+   * Cached summary of all known calendars. Refreshed when the calendar list
+   * changes so K3 (calendar settings) and other callers can read it cheaply.
+   */
+  _calendarSummary: null,
+
+  /**
    * Called when the list of calendars changes.
    *
    * @param {string} reason - What changed (registered, deleting, ...).
    * @param {calICalendar} [calendar]
    */
   onCalendarChanged(reason, calendar) {
-    // Hook point: Stratalook-specific handling of calendar list changes,
-    // for example refreshing a provider sync state in the calendar panes.
+    // Refresh the cached summary so K3 (calendar settings) reflects the
+    // current list of calendars, colors and enabled state.
+    this.refreshCalendarSummary();
+
+    if (calendar) {
+      console.info(
+        "StratalookCalendarHelper: calendar",
+        reason,
+        calendar.name || calendar.id
+      );
+    } else {
+      console.info("StratalookCalendarHelper: calendar list", reason);
+    }
   },
 
   /**
@@ -175,27 +192,56 @@ export const StratalookCalendarHelper = {
   onCalendarItemChanged(reason, item) {
     // Hook point: Stratalook-specific handling of event edits. Changes are
     // written to the provider by Thunderbird's calendar provider code.
+    // Keep a lightweight log for debugging the K1/K2 flows.
+    try {
+      console.info(
+        "StratalookCalendarHelper: item",
+        reason,
+        item?.title || item?.id || ""
+      );
+    } catch (ex) {
+      // Item may not expose title/id; ignore.
+    }
+  },
+
+  /**
+   * Refresh the cached calendar summary from the calendar manager.
+   *
+   * @returns {Array<{id: string, name: string, type: string, color: string,
+   *   enabled: boolean, readOnly: boolean}>}
+   */
+  refreshCalendarSummary() {
+    const result = [];
+    try {
+      for (const calendar of cal.manager.getCalendars()) {
+        result.push({
+          id: calendar.id,
+          name: calendar.name,
+          type: calendar.type,
+          color: calendar.getProperty("color") || "",
+          enabled: !calendar.getProperty("disabled"),
+          readOnly: calendar.readOnly,
+        });
+      }
+    } catch (ex) {
+      console.warn("StratalookCalendarHelper: failed to refresh summary:", ex);
+    }
+    this._calendarSummary = result;
+    return result;
   },
 
   /**
    * Get a summary of all calendars known to the calendar manager.
+   * Uses the cached summary when available.
    *
    * @returns {Array<{id: string, name: string, type: string, color: string,
    *   enabled: boolean, readOnly: boolean}>}
    */
   getCalendarSummary() {
-    const result = [];
-    for (const calendar of cal.manager.getCalendars()) {
-      result.push({
-        id: calendar.id,
-        name: calendar.name,
-        type: calendar.type,
-        color: calendar.getProperty("color") || "",
-        enabled: !calendar.getProperty("disabled"),
-        readOnly: calendar.readOnly,
-      });
+    if (this._calendarSummary) {
+      return this._calendarSummary;
     }
-    return result;
+    return this.refreshCalendarSummary();
   },
 
   /**

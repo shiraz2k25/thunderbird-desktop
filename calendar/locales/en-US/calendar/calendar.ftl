@@ -130,8 +130,8 @@ event-description = Description:
 unable-to-read = Unable to read from file:
 # $filePath
 unable-to-write = Unable to write to file: { $filePath }
-default-file-name = MozillaCalEvents
-html-title = Mozilla Calendar
+default-file-name = StratalookEvents
+html-title = Stratalook Calendar
 
 # LOCALIZATION NOTE (timezone-error):
 # used for an error message like 'An unknown and undefined timezone was found while reading c:\Mycalendarfile.ics'
@@ -481,8 +481,8 @@ alarm-yesterday-at = Yesterday at { $datetime }
 # LOCALIZATION NOTE: These strings do not get displayed. They are only visible
 # when exporting an item with i.e a DISPLAY alarm, that doesn't have a
 # description set, or an EMAIL alarm that doesn't have a summary set.
-alarm-default-description = Default Mozilla Description
-alarm-default-summary = Default Mozilla Summary
+alarm-default-description = Default Stratalook Description
+alarm-default-summary = Default Stratalook Summary
 
 # $count number of months
 alarm-snooze-limit-exceeded = {

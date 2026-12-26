@@ -138,6 +138,13 @@ async function loadCalendarComponent() {
  * Does unload steps for a given calendar chrome window.
  */
 function unloadCalendarComponent() {
+  // Tear down Stratalook calendar helper observers for this window.
+  try {
+    StratalookCalendarHelper.shutdown();
+  } catch (ex) {
+    // Helper may not have been initialized.
+  }
+
   tearDownInvitationsManager();
 
   // Unload the calendar manager
