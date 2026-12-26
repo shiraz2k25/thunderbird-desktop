@@ -18,6 +18,9 @@ var { cal } = ChromeUtils.importESModule("resource:///modules/calendar/calUtils.
 var { calendarDeactivator } = ChromeUtils.importESModule(
   "resource:///modules/calendar/calCalendarDeactivator.sys.mjs"
 );
+var { StratalookCalendarHelper } = ChromeUtils.importESModule(
+  "resource:///modules/calendar/StratalookCalendarHelper.sys.mjs"
+);
 
 ChromeUtils.defineESModuleGetters(this, {
   CalMetronome: "resource:///modules/CalMetronome.sys.mjs",
@@ -128,6 +131,7 @@ async function loadCalendarComponent() {
   }
 
   Services.obs.notifyObservers(window, "calendar-startup-done");
+  StratalookCalendarHelper.init(window);
 }
 
 /**
