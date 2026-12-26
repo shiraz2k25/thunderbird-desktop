@@ -183,12 +183,11 @@ export const StratalookContactsHelper = {
     StratalookAddrBookObserver.ensureInitialized();
 
     if (window) {
-      // Hook into the address book ready event dispatched by aboutAddressBook.js.
-      window.addEventListener("about-addressbook-ready", () => {
-        this.onAddressBookReady(window);
-      });
+      // init() is invoked right after the about-addressbook-ready event is
+      // dispatched in aboutAddressBook.js, so run the ready handler directly.
+      this.onAddressBookReady(window);
 
-      // Also handle unload for cleanup.
+      // Handle unload for cleanup.
       window.addEventListener("unload", () => {
         StratalookAddrBookObserver.shutdown();
       });
@@ -261,6 +260,6 @@ export const StratalookContactsHelper = {
   },
 };
 
-// Auto-initialize the observer on module load so directory events are
-// captured even if init() is not explicitly called.
-StratalookAddrBookObserver.ensureInitialized();
+// The observer is initialized explicitly via StratalookContactsHelper.init()
+// when the address book UI loads. Keeping initialization out of module load
+// avoids side effects on import.

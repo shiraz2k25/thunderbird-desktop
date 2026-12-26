@@ -2,34 +2,34 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, you can obtain one at http://mozilla.org/MPL/2.0/.
 
-about-addressbook-title = Address Book
+about-addressbook-title = Contacts
 
 ## Toolbar
 
 about-addressbook-toolbar-add-address-book =
-  .label = Add Local Address Book
+  .label = Add Local Contacts
 about-addressbook-toolbar-add-carddav-address-book =
-  .label = Add CardDAV Address Book
+  .label = Add CardDAV Contacts
 about-addressbook-toolbar-add-ldap-address-book =
-  .label = Add LDAP Address Book
+  .label = Add LDAP Contacts
 
 books-pane-create-contact-button = New Contact
   .title = Create a new contact
 books-pane-add-book-button =
-  .title = Add address book
+  .title = Add contacts folder
 books-pane-create-list-button =
   .title = Create a new mailing list
 books-pane-import-button = Import
-  .title = Import address books
+  .title = Import contacts
 
 ## Books
 
 address-book-list =
-  .aria-label = List of address books
+  .aria-label = List of contacts folders
 
 all-address-books-row =
-  .title = All Address Books
-all-address-books = All Address Books
+  .title = All Contacts
+all-address-books = All Contacts
 
 # Variables:
 # $name (String) - The name of the selected book/list.
@@ -37,7 +37,7 @@ all-address-books = All Address Books
 about-addressbook-card-count = Total contacts in { $name }: { $count }
 # Variables:
 # $count (Number) - The number of contacts in all address books.
-about-addressbook-card-count-all = Total contacts in all address books: { $count }
+about-addressbook-card-count-all = Total contacts in all contacts folders: { $count }
 
 about-addressbook-books-context-new-contact =
   .label = New Contact
@@ -62,12 +62,12 @@ about-addressbook-books-context-remove =
 about-addressbook-books-context-startup-default =
   .label = Default startup directory
 
-about-addressbook-confirm-delete-book-title = Delete Address Book
+about-addressbook-confirm-delete-book-title = Delete Contacts Folder
 # Variables:
 # $name (String) - Name of the address book to be deleted.
 about-addressbook-confirm-delete-book =
   Are you sure you want to delete { $name } and all of its contacts?
-about-addressbook-confirm-remove-remote-book-title = Remove Address Book
+about-addressbook-confirm-remove-remote-book-title = Remove Contacts Folder
 # Variables:
 # $name (String) - Name of the remote address book to be removed.
 about-addressbook-confirm-remove-remote-book =
@@ -81,8 +81,8 @@ about-addressbook-search2 =
   .label = Search { $name }
   .placeholder = Search { $name }…
 about-addressbook-search-all2 =
-  .label = Search all address books
-  .placeholder = Search all address books…
+  .label = Search all contacts
+  .placeholder = Search all contacts…
 
 about-addressbook-sort-button2 =
   .title = List display options
@@ -206,15 +206,15 @@ about-addressbook-cell-organization2 =
   .title = { $title }
 
 about-addressbook-column-header-a11y-addrbook2 =
-  .aria-label = Address Book
-about-addressbook-column-header-addrbook2 = Address Book
-  .title = Sort by address book
+  .aria-label = Contacts Folder
+about-addressbook-column-header-addrbook2 = Contacts Folder
+  .title = Sort by contacts folder
 about-addressbook-column-label-addrbook2 =
-  .label = Address Book
+  .label = Contacts Folder
 # Variables:
 # $title (String) - Contact address for tooltip.
 about-addressbook-cell-addrbook2 =
-  .aria-label = Address Book
+  .aria-label = Contacts Folder
   .title = { $title }
 
 about-addressbook-cards-context-write =
@@ -285,7 +285,7 @@ about-addressbook-confirm-delete-contacts-multi =
 
 about-addressbook-placeholder-empty-book = No contacts available
 about-addressbook-placeholder-new-contact = New Contact
-about-addressbook-placeholder-search-only = This address book shows contacts only after a search
+about-addressbook-placeholder-search-only = This contacts folder shows contacts only after a search
 about-addressbook-placeholder-searching = Searching…
 about-addressbook-placeholder-no-search-results = No contacts found
 
@@ -295,7 +295,7 @@ about-addressbook-placeholder-no-search-results = No contacts found
 # $count (Number) - The number of selected items (will never be fewer than 2).
 about-addressbook-selection-mixed-header2 =
     { $count ->
-       *[other] { $count } selected address book entries
+       *[other] { $count } selected contacts and lists
     }
 # Variables:
 # $count (Number) - The number of selected contacts
@@ -413,7 +413,7 @@ ab-search-dialog-delete-button =
   .label = Delete
   .accesskey = D
 
-ab-search-dialog-title = Advanced Address Book Search
+ab-search-dialog-title = Advanced Contact Search
 
 ab-search-dialog-close-cmd =
   .key = W

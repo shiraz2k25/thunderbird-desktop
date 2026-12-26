@@ -18,6 +18,9 @@ var { MailServices } = ChromeUtils.importESModule(
 var { XPCOMUtils } = ChromeUtils.importESModule(
   "resource://gre/modules/XPCOMUtils.sys.mjs"
 );
+var { StratalookContactsHelper } = ChromeUtils.importESModule(
+  "resource:///modules/addrbook/StratalookContactsHelper.sys.mjs"
+);
 
 ChromeUtils.importESModule("chrome://messenger/content/contact-avatar.mjs", {
   global: "current",
@@ -211,6 +214,7 @@ window.addEventListener("load", () => {
   cardsPane.searchInput.focus();
 
   window.dispatchEvent(new CustomEvent("about-addressbook-ready"));
+  StratalookContactsHelper.init(window);
   initialAddressBook = false;
 });
 
