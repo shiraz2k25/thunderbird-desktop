@@ -131,19 +131,15 @@ async function loadCalendarComponent() {
   }
 
   Services.obs.notifyObservers(window, "calendar-startup-done");
-  StratalookCalendarHelper.init(window);
+  StratalookCalendarHelper.init();
 }
 
 /**
  * Does unload steps for a given calendar chrome window.
  */
 function unloadCalendarComponent() {
-  // Tear down Stratalook calendar helper observers for this window.
-  try {
-    StratalookCalendarHelper.shutdown();
-  } catch (ex) {
-    // Helper may not have been initialized.
-  }
+  // Tear down Stratalook calendar helper observers.
+  StratalookCalendarHelper.shutdown();
 
   tearDownInvitationsManager();
 
