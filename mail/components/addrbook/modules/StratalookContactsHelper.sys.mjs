@@ -54,22 +54,6 @@ const StratalookAddrBookObserver = {
     this._isObserving = true;
   },
 
-  /**
-   * Stop observing address book directory events.
-   */
-  shutdown() {
-    if (!this._isObserving) {
-      return;
-    }
-    for (const topic of this._notifications) {
-      try {
-        Services.obs.removeObserver(this, topic);
-      } catch (ex) {
-        // Observer may not have been registered.
-      }
-    }
-    this._isObserving = false;
-  },
 
   /**
    * nsIObserver implementation for address book directory events.
@@ -186,11 +170,6 @@ export const StratalookContactsHelper = {
       // init() is invoked right after the about-addressbook-ready event is
       // dispatched in aboutAddressBook.js, so run the ready handler directly.
       this.onAddressBookReady(window);
-
-      // Handle unload for cleanup.
-      window.addEventListener("unload", () => {
-        StratalookAddrBookObserver.shutdown();
-      });
     }
   },
 
@@ -252,12 +231,6 @@ export const StratalookContactsHelper = {
     return result;
   },
 
-  /**
-   * Shutdown the helper and clean up observers.
-   */
-  shutdown() {
-    StratalookAddrBookObserver.shutdown();
-  },
 };
 
 // The observer is initialized explicitly via StratalookContactsHelper.init()
