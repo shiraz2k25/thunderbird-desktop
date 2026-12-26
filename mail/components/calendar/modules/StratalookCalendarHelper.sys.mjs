@@ -135,21 +135,5 @@ export const StratalookCalendarHelper = {
     );
   },
 
-  /**
-   * Get a summary of all calendars known to the calendar manager.
-   *
-   * @returns {Array<{id: string, name: string, type: string, color: string,
-   *   enabled: boolean, readOnly: boolean}>}
-   */
-  getCalendarSummary() {
-    return cal.manager.getCalendars().map(calendar => ({
-      id: calendar.id,
-      name: calendar.name,
-      type: calendar.type,
-      color: calendar.getProperty("color") || "",
-      enabled: !calendar.getProperty("disabled"),
-      readOnly: calendar.readOnly,
-    }));
-  },
 
 };

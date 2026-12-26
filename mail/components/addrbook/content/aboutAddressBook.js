@@ -214,7 +214,7 @@ window.addEventListener("load", () => {
   cardsPane.searchInput.focus();
 
   window.dispatchEvent(new CustomEvent("about-addressbook-ready"));
-  StratalookContactsHelper.init(window);
+  StratalookContactsHelper.init();
   initialAddressBook = false;
 });
 

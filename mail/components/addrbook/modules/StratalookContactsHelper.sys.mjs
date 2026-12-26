@@ -5,9 +5,8 @@
 /**
  * Stratalook Contacts Helper
  *
- * Hooks into address book load events to provide Stratalook-specific
- * contact directory initialization. This module does not modify any
- * core C++ files in comm/mailnews/addrbook/.
+ * Observes address book directory events for the Contacts area.
+ * This module does not modify calendar storage or any core C++ files.
  *
  * Supported directory types:
  *  - SQLiteDirectory (local, JS_DIRECTORY_TYPE) — contacts stored in
@@ -16,14 +15,9 @@
  *    a remote CardDAV server.
  */
 
-const lazy = {};
-ChromeUtils.defineESModuleGetters(lazy, {
-  MailServices: "resource:///modules/MailServices.sys.mjs",
-});
-
 /**
- * Observer that listens to address book directory lifecycle events.
- * Does not modify C++ code; it only observes nsIObserver notifications.
+ * Observer for address book directory events.
+ * The observer is global and stays active for the life of the app.
  */
 const StratalookAddrBookObserver = {
   QueryInterface: ChromeUtils.generateQI([
@@ -33,123 +27,32 @@ const StratalookAddrBookObserver = {
 
   _isObserving: false,
 
-  _notifications: [
-    "addrbook-directory-created",
-    "addrbook-directory-updated",
-    "addrbook-directory-deleted",
-    "addrbook-directory-request-start",
-    "addrbook-directory-request-end",
-  ],
-
-  /**
-   * Start observing address book directory events.
-   */
   ensureInitialized() {
     if (this._isObserving) {
       return;
     }
-    for (const topic of this._notifications) {
-      Services.obs.addObserver(this, topic, true);
-    }
+    Services.obs.addObserver(this, "addrbook-directory-created", true);
     this._isObserving = true;
   },
 
-
-  /**
-   * nsIObserver implementation for address book directory events.
-   *
-   * @param {nsISupports} subject
-   * @param {string} topic
-   * @param {string} data
-   */
   observe(subject, topic, data) {
+    if (topic != "addrbook-directory-created") {
+      return;
+    }
     try {
-      switch (topic) {
-        case "addrbook-directory-created": {
-          subject.QueryInterface(Ci.nsIAbDirectory);
-          this.onDirectoryCreated(subject);
-          break;
-        }
-        case "addrbook-directory-updated": {
-          subject.QueryInterface(Ci.nsIAbDirectory);
-          this.onDirectoryUpdated(subject);
-          break;
-        }
-        case "addrbook-directory-deleted": {
-          subject.QueryInterface(Ci.nsIAbDirectory);
-          this.onDirectoryDeleted(subject);
-          break;
-        }
-        case "addrbook-directory-request-start":
-          this.onDirectoryRequestStart(data);
-          break;
-        case "addrbook-directory-request-end":
-          this.onDirectoryRequestEnd(data);
-          break;
-        default:
-          break;
+      const directory = subject.QueryInterface(Ci.nsIAbDirectory);
+      if (
+        directory.dirType == Ci.nsIAbManager.CARDDAV_DIRECTORY_TYPE ||
+        directory.dirType == Ci.nsIAbManager.JS_DIRECTORY_TYPE
+      ) {
+        console.info(
+          "StratalookContactsHelper: directory created:",
+          directory.dirName
+        );
       }
     } catch (ex) {
       console.warn("StratalookContactsHelper: error in observe:", ex);
     }
-  },
-
-  /**
-   * Called when a new address book directory is created.
-   *
-   * @param {nsIAbDirectory} directory
-   */
-  onDirectoryCreated(directory) {
-    // Hook point for Stratalook-specific initialization of new directories.
-    // SQLite (local) directories: no remote sync needed.
-    // CardDAV directories: may need sync scheduling.
-    if (directory.dirType == Ci.nsIAbManager.CARDDAV_DIRECTORY_TYPE) {
-      console.info(
-        "StratalookContactsHelper: CardDAV directory created:",
-        directory.dirName
-      );
-    } else if (directory.dirType == Ci.nsIAbManager.JS_DIRECTORY_TYPE) {
-      console.info(
-        "StratalookContactsHelper: local SQLite directory created:",
-        directory.dirName
-      );
-    }
-  },
-
-  /**
-   * Called when an address book directory is updated.
-   *
-   * @param {nsIAbDirectory} directory
-   */
-  onDirectoryUpdated(directory) {
-    // Hook point for Stratalook-specific directory update handling.
-  },
-
-  /**
-   * Called when an address book directory is deleted.
-   *
-   * @param {nsIAbDirectory} directory
-   */
-  onDirectoryDeleted(directory) {
-    // Hook point for Stratalook-specific cleanup on directory deletion.
-  },
-
-  /**
-   * Called when a CardDAV directory starts a sync request.
-   *
-   * @param {string} uid - UID of the directory.
-   */
-  onDirectoryRequestStart(uid) {
-    // Hook point for Stratalook-specific sync-start handling.
-  },
-
-  /**
-   * Called when a CardDAV directory finishes a sync request.
-   *
-   * @param {string} uid - UID of the directory.
-   */
-  onDirectoryRequestEnd(uid) {
-    // Hook point for Stratalook-specific sync-end handling.
   },
 };
 
@@ -159,78 +62,11 @@ const StratalookAddrBookObserver = {
 export const StratalookContactsHelper = {
   /**
    * Initialize the helper. Call this when the address book UI loads.
-   * Hooks into the about-addressbook-ready event and directory observers.
-   *
-   * @param {Window} [window] - The address book window, if available.
    */
-  init(window) {
+  init() {
     StratalookAddrBookObserver.ensureInitialized();
-
-    if (window) {
-      // init() is invoked right after the about-addressbook-ready event is
-      // dispatched in aboutAddressBook.js, so run the ready handler directly.
-      this.onAddressBookReady(window);
-    }
-  },
-
-  /**
-   * Called when the address book UI is fully loaded.
-   *
-   * @param {Window} window
-   */
-  onAddressBookReady(window) {
     console.info("StratalookContactsHelper: address book ready");
-
-    // Enumerate existing directories for Stratalook-specific setup.
-    const directories = lazy.MailServices.ab.directories;
-    for (const dir of directories) {
-      if (dir.dirType == Ci.nsIAbManager.CARDDAV_DIRECTORY_TYPE) {
-        // CardDAV directory: ensure sync is scheduled if needed.
-        this.ensureCardDAVSync(dir);
-      } else if (dir.dirType == Ci.nsIAbManager.JS_DIRECTORY_TYPE) {
-        // SQLite (local) directory: no remote sync needed.
-      }
-    }
   },
-
-  /**
-   * Ensure a CardDAV directory is set up for sync.
-   * Does not modify C++ — uses the existing nsIAbDirectory API.
-   *
-   * @param {nsIAbDirectory} directory
-   */
-  ensureCardDAVSync(directory) {
-    // Hook point: schedule or trigger CardDAV sync for Stratalook.
-    // The directory.syncWithServer() method is available on CardDAV directories.
-    // Actual sync is triggered by the user via the "Synchronize" context menu
-    // or by Thunderbird's built-in sync scheduler.
-  },
-
-  /**
-   * Get a summary of all address book directories.
-   *
-   * @returns {Array<{name: string, type: string, uid: string}>}
-   */
-  getDirectorySummary() {
-    const result = [];
-    for (const dir of lazy.MailServices.ab.directories) {
-      let type = "unknown";
-      if (dir.dirType == Ci.nsIAbManager.JS_DIRECTORY_TYPE) {
-        type = "sqlite-local";
-      } else if (dir.dirType == Ci.nsIAbManager.CARDDAV_DIRECTORY_TYPE) {
-        type = "carddav";
-      } else if (dir.dirType == Ci.nsIAbManager.LDAP_DIRECTORY_TYPE) {
-        type = "ldap";
-      }
-      result.push({
-        name: dir.dirName,
-        type,
-        uid: dir.UID,
-      });
-    }
-    return result;
-  },
-
 };
 
 // The observer is initialized explicitly via StratalookContactsHelper.init()
